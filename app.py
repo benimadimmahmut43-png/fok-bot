@@ -6,7 +6,7 @@ app = Flask(__name__)
 app.secret_key = "fok_groq_ultra_v11"
 
 GROQ_API_KEY = os.environ.get(
-    "GROQ_API_KEY", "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"
+    "GROQ_API_KEY", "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"
 )
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 
