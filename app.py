@@ -7,9 +7,11 @@ app = Flask(__name__)
 app.secret_key = "fok_gemini_ultra_v11"
 
 # --- GEMINI AYARLARI ---
-# Not: gsk_ ile başlayan anahtarlar Groq içindir. Gemini için AIza... ile başlayan anahtar girilmelidir.
-GEMINI_API_KEY = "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"
-genai.configure(api_key=GEMINI_API_KEY)  # <-- Eksik parantez buraya eklendi
+# Render'da Environment (Çevre Değişkeni) olarak GEMINI_API_KEY tanımlaman en güvenlisidir.
+GEMINI_API_KEY = os.environ.get(
+    "GEMINI_API_KEY", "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"
+)
+genai.configure(api_key=GEMINI_API_KEY)
 model = genai.GenerativeModel("gemini-1.5-flash")
 
 
@@ -23,6 +25,9 @@ def home():
 def get_response():
   try:
     user_text = request.json.get("message")
+    if not user_text:
+      return jsonify({"reply": "Boş bir mesaj gönderdin kral!"})
+
     msg_lower = user_text.lower()
 
     # --- 1. ÖZEL KORUMALI CEVAPLAR ---
